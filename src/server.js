@@ -17,7 +17,7 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'same-origin');
   next();
 });
-app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: '1h' }));
+app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: 0 }));
 
 const rooms = new Map();
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
@@ -34,7 +34,7 @@ async function initDb() {
   if (!process.env.DATABASE_URL) { console.log('[db] DATABASE_URL not set — in-memory state (survives refresh/reconnect while instance runs)'); return; }
   try {
     const { default: pg } = await import('pg');
-    pgPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'disable' ? false : { rejectUnauthorized: false }, max: 5 });
+    pgPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'disable' ? false : process.env.PGSSL === 'no-verify' ? { rejectUnauthorized: false } : true, max: 5 });
     await pgPool.query('CREATE TABLE IF NOT EXISTS ipl_rooms (code TEXT PRIMARY KEY, state JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT now())');
     const { rows } = await pgPool.query('SELECT state FROM ipl_rooms WHERE updated_at > now() - interval \'7 days\'');
     for (const r of rows) { const room = r.state; rooms.set(room.code, room); }

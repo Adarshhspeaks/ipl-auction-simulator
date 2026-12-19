@@ -69,7 +69,7 @@ function connect() {
   socket.on('connect', () => {
     if (session) socket.emit('reconnectRoom', session, (r) => { if (r.ok) setState(r.state); else { session = null; localStorage.removeItem('iplSession'); } });
   });
-  socket.on('disconnect', () => notice('Connection gaya — reconnect try ho raha hai, auction safe hai…', true));
+  socket.on('disconnect', () => notice('Connection lost — reconnecting, auction is safe…', true));
   const sendChat = () => {
     const inp = document.getElementById('chatInput');
     if (!inp || !inp.value.trim()) return;
@@ -86,7 +86,7 @@ function connect() {
 }
 function emit(event, payload) {
   return new Promise((resolve) => {
-    if (!socket?.connected) return resolve({ ok: false, error: 'Server se connect nahi ho raha — page refresh karo' });
+    if (!socket?.connected) return resolve({ ok: false, error: 'Cannot connect to server — please refresh the page' });
     socket.emit(event, payload, resolve);
   });
 }
