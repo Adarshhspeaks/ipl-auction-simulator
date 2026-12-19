@@ -684,6 +684,25 @@ io.on('connection', (socket) => {
       ack?.({ ok: true, state: publicState(bound.room) });
     } catch (e) { ack?.({ ok: false, error: e.message }); }
   });
+  socket.on('chat', (text, ack) => {
+    try {
+      if (!bound) fail('Join a room first', 401);
+      throttle(bound.p);
+      const msg = String(text || '').trim().slice(0, 200);
+      if (!msg) fail('Empty message');
+      io.to(bound.room.code).emit('chat', { name: bound.p.name, team: bound.p.teamCode, text: msg, at: now() });
+      ack?.({ ok: true });
+    } catch (e) { ack?.({ ok: false, error: e.message }); }
+  });
+  socket.on('react', (emoji, ack) => {
+    try {
+      if (!bound) fail('Join a room first', 401);
+      const allowed = ['🔥', '💰', '🔨', '👏', '😮'];
+      if (!allowed.includes(emoji)) fail('Invalid reaction');
+      io.to(bound.room.code).emit('react', { name: bound.p.name, emoji });
+      ack?.({ ok: true });
+    } catch (e) { ack?.({ ok: false, error: e.message }); }
+  });
   socket.on('disconnect', () => { if (bound) { bound.p.connected = false; touch(bound.room); } });
 });
 

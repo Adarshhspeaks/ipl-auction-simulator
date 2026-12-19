@@ -55,10 +55,34 @@ $('joinSpectate').onchange = (e) => $('joinTeamWrap').classList.toggle('hidden',
 function connect() {
   socket = io({ transports: ['websocket', 'polling'] });
   socket.on('state', (s) => setState(s));
+  socket.on('chat', (m) => {
+    const box = document.getElementById('chatBox');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.innerHTML = `<b>${esc(m.name)}${m.team ? ' (' + esc(m.team) + ')' : ''}:</b> ${esc(m.text)}`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  });
+  socket.on('react', (r) => {
+    notice(`${r.name} reacted ${r.emoji}`);
+  });
   socket.on('connect', () => {
     if (session) socket.emit('reconnectRoom', session, (r) => { if (r.ok) setState(r.state); else { session = null; localStorage.removeItem('iplSession'); } });
   });
   socket.on('disconnect', () => notice('Connection gaya — reconnect try ho raha hai, auction safe hai…', true));
+  const sendChat = () => {
+    const inp = document.getElementById('chatInput');
+    if (!inp || !inp.value.trim()) return;
+    const txt = inp.value.trim();
+    inp.value = '';
+    socket.emit('chat', txt, (res) => { if (res && !res.ok) notice(res.error, true); });
+  };
+  document.getElementById('chatSendBtn')?.addEventListener('click', sendChat);
+  document.getElementById('chatInput')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+  document.getElementById('reactBar')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.react-btn');
+    if (btn) socket.emit('react', btn.dataset.emoji);
+  });
 }
 function emit(event, payload) {
   return new Promise((resolve) => {

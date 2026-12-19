@@ -137,6 +137,21 @@
         <div class="card"><h3>💰 Teams — purse & squad</h3><div id="teamsStrip"></div></div>
         <div class="card"><h3>📣 Auctioneer feed</h3><div id="feed" class="feed"></div></div>
       </div>
+      <div class="card" id="chatCard">
+        <h3>💬 Room Chat & Reactions</h3>
+        <div class="role-pills" id="reactBar">
+          <button type="button" class="pill-btn react-btn" data-emoji="🔥">🔥</button>
+          <button type="button" class="pill-btn react-btn" data-emoji="💰">💰</button>
+          <button type="button" class="pill-btn react-btn" data-emoji="🔨">🔨</button>
+          <button type="button" class="pill-btn react-btn" data-emoji="👏">👏</button>
+          <button type="button" class="pill-btn react-btn" data-emoji="😮">😮</button>
+        </div>
+        <div id="chatBox" class="feed" style="max-height:180px;margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px">
+          <input id="chatInput" placeholder="Type a message..." maxlength="200" style="margin-top:0">
+          <button id="chatSendBtn" class="primary" style="white-space:nowrap">Send</button>
+        </div>
+      </div>
     </div>
   </section>
 
