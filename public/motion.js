@@ -146,3 +146,23 @@ const sp = document.getElementById('scrollProgress');
 if (sp) { window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; sp.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')'; }, { passive: true }); }
 const cg = document.getElementById('cursorGlow');
 if (cg && window.matchMedia('(hover: hover)').matches) { document.addEventListener('pointermove', (e) => { cg.classList.add('active'); cg.style.left = e.clientX + 'px'; cg.style.top = e.clientY + 'px'; }, { passive: true }); }
+
+// Web Audio API Bid SoundFX
+let audioCtx = null;
+function playTone(freq, dur, type = 'triangle') {
+  const sb = document.getElementById('soundBtn');
+  if (sb && sb.textContent.includes('??')) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch {}
+}
+const bidTarget = document.getElementById('bidAmount');
+if (bidTarget) { new MutationObserver(() => playTone(660, 0.09, 'sine')).observe(bidTarget, { childList: true, characterData: true, subtree: true }); }
