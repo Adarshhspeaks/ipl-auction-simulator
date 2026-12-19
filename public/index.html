@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IPL Auction Simulator — Multiplayer</title>
 <meta name="description" content="Play a full IPL mock auction with friends: trading window, retentions, RTM cards, unsold recall and live bidding.">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>">
 </head>
 <body>
@@ -23,12 +26,55 @@
 <div id="notice" class="notice hidden"></div>
 <main>
   <section id="tab-home">
-    <div class="hero">
-      <h1>Apni team. Apna purse.<br><span>₹150 crore ka auction.</span></h1>
-      <p>10 franchises, 354 players, 5-minute trading window, max 2 retentions, RTM cards, no accelerated round, aur end mein unsold recall. Doston ke saath real multiplayer — ya AI ke against solo.</p>
-      <div class="heroStats"><div><b>10</b>Teams</div><div><b>354</b>Players</div><div><b>₹150 Cr</b>Purse</div><div><b>20</b>Log / room</div></div>
+    <!-- 1. Cinematic Full-Bleed Hero -->
+    <div class="kage-hero">
+      <div class="kage-hero-top">
+        <span>00 — PROLOGUE</span>
+        <span>IPL AUCTION SIMULATOR</span>
+      </div>
+      <div class="kage-hero-bottom">
+        <div class="kage-hero-sub">
+          <p>10 franchises. 354 players. ₹150 Cr purse. Real-time multiplayer or solo vs 9 AI teams.</p>
+          <a href="#home-actions" class="scroll-cue">SCROLL ↓</a>
+        </div>
+        <h1 class="kage-title">AUCTION</h1>
+      </div>
     </div>
-    <div class="grid2">
+
+    <!-- 2. Editorial Statement -->
+    <div class="kage-prologue">
+      <div class="kage-stamp">
+        <div class="stamp-box">IPL</div>
+        <span>01 — THE ARENA</span>
+      </div>
+      <div class="kage-statement">
+        <h2>Apni team. Apna purse. <span>₹150 crore ka auction</span>—every bid decides your legacy.</h2>
+        <div class="heroStats">
+          <div><b>10</b>Teams</div>
+          <div><b>354</b>Players</div>
+          <div><b>₹150 Cr</b>Purse</div>
+          <div><b>20</b>Max / Room</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Dark Numbered Rules Section -->
+    <div class="kage-dark-section">
+      <div class="kage-dark-head">
+        <span>02 — THE AUCTION CODE</span>
+        <h2>The rules beneath <span>the gavel</span></h2>
+      </div>
+      <div class="kage-rows">
+        <div class="kage-row"><span class="num">01</span><b>Trading Window</b><p>5-minute live window — teams trade players + cash before retention.</p></div>
+        <div class="kage-row"><span class="num">02</span><b>Retention</b><p>Retain up to 2 core players at ₹5 Cr each.</p></div>
+        <div class="kage-row"><span class="num">03</span><b>Full Auction</b><p>Every player gets a lot — no accelerated round.</p></div>
+        <div class="kage-row"><span class="num">04</span><b>RTM Cards</b><p>Former team can match the highest bid to reclaim their player.</p></div>
+        <div class="kage-row"><span class="num">05</span><b>Unsold Recall</b><p>Each owner can bring back up to 5 unsold players at the end.</p></div>
+      </div>
+    </div>
+
+    <!-- 4. Host & Join Editorial Panels -->
+    <div id="home-actions" class="grid2">
       <div class="card">
         <h2>🎮 Room banao (Host)</h2>
         <label>Tumhara naam <input id="hostName" placeholder="e.g. Shivam" maxlength="40"></label>
@@ -144,5 +190,6 @@
 <footer>Original design • Illustrated player cards • Original synthesized team themes • Koi official logo/photo/song use nahi hua</footer>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/app.js"></script>
+<script type="module" src="/motion.js?v=3"></script>
 </body>
 </html>
