@@ -35,8 +35,7 @@ header {
   flex-wrap: wrap;
   padding: 10px 18px;
   background: #ffffffeb;
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 .brand {
   font-family: var(--font-display);
@@ -445,7 +444,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
   background: currentColor;
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
-.menu-btn.open {
+.menu-btn.open, .menu-btn.open:hover { background: transparent; border: 0;
   position: fixed;
   top: 14px;
   right: 14px;
