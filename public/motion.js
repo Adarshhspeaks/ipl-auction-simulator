@@ -125,6 +125,11 @@ if (menuBtn && nav) {
     nav.classList.toggle('open');
     const lbl = menuBtn.querySelector('.menu-label');
     if (lbl) lbl.textContent = isOpen ? 'CLOSE' : 'MENU';
+    if (isOpen) {
+      safeAnimate(nav, { opacity: [0, 1] }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });
+      const tabs = nav.querySelectorAll('button.tab');
+      if (tabs.length && staggerFn) safeAnimate(tabs, { opacity: [0, 1], x: [-24, 0] }, { duration: 0.32, delay: staggerFn(0.05, { start: 0.05 }), easing: [0.22, 1, 0.36, 1] });
+    }
   });
   nav.querySelectorAll('button.tab').forEach((btn) => {
     btn.addEventListener('click', () => {
