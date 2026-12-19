@@ -140,3 +140,9 @@ if (menuBtn && nav) {
     });
   });
 }
+
+// Scroll progress bar + Framer-style cursor spotlight
+const sp = document.getElementById('scrollProgress');
+if (sp) { window.addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - window.innerHeight; sp.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')'; }, { passive: true }); }
+const cg = document.getElementById('cursorGlow');
+if (cg && window.matchMedia('(hover: hover)').matches) { document.addEventListener('pointermove', (e) => { cg.classList.add('active'); cg.style.left = e.clientX + 'px'; cg.style.top = e.clientY + 'px'; }, { passive: true }); }
