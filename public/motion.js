@@ -116,20 +116,18 @@ function initMotionGraphics() {
   }
 }
 
-// Mobile hamburger menu toggle
-document.addEventListener('DOMContentLoaded', () => {
-  const menuBtn = document.getElementById('menuBtn');
-  const nav = document.querySelector('header nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      menuBtn.classList.toggle('open');
-      nav.classList.toggle('open');
+// Mobile hamburger menu toggle (runs immediately since module scripts are deferred)
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.querySelector('header nav');
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('open');
+    nav.classList.toggle('open');
+  });
+  nav.querySelectorAll('button.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      menuBtn.classList.remove('open');
+      nav.classList.remove('open');
     });
-    nav.querySelectorAll('button.tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        menuBtn.classList.remove('open');
-        nav.classList.remove('open');
-      });
-    });
-  }
-});
+  });
+}
