@@ -121,13 +121,17 @@ const menuBtn = document.getElementById('menuBtn');
 const nav = document.querySelector('header nav');
 if (menuBtn && nav) {
   menuBtn.addEventListener('click', () => {
-    menuBtn.classList.toggle('open');
+    const isOpen = menuBtn.classList.toggle('open');
     nav.classList.toggle('open');
+    const lbl = menuBtn.querySelector('.menu-label');
+    if (lbl) lbl.textContent = isOpen ? 'CLOSE' : 'MENU';
   });
   nav.querySelectorAll('button.tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       menuBtn.classList.remove('open');
       nav.classList.remove('open');
+      const lbl = menuBtn.querySelector('.menu-label');
+      if (lbl) lbl.textContent = 'MENU';
     });
   });
 }
