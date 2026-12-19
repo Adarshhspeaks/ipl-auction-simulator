@@ -477,4 +477,6 @@ nav.open button.tab {
   padding: 6px 0;
   text-align: left;
 }
+nav.open button.tab { transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), color 0.2s ease; }
+nav.open button.tab:hover { color: #60a5fa; transform: translateX(12px); background: transparent; }
 nav.open button.tab.active { color: #2563eb; background: transparent; }
