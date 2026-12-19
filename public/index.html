@@ -48,7 +48,7 @@
         <span>01 — THE ARENA</span>
       </div>
       <div class="kage-statement">
-        <h2>Apni team. Apna purse. <span>₹150 crore ka auction</span>—every bid decides your legacy.</h2>
+        <h2>Your team. Your purse. <span>₹150 Crore auction</span>—every bid decides your legacy.</h2>
         <div class="heroStats">
           <div><b>10</b>Teams</div>
           <div><b>354</b>Players</div>
@@ -76,51 +76,51 @@
     <!-- 4. Host & Join Editorial Panels -->
     <div id="home-actions" class="grid2">
       <div class="card">
-        <h2>🎮 Room banao (Host)</h2>
-        <label>Tumhara naam <input id="hostName" placeholder="e.g. Shivam" maxlength="40"></label>
-        <label>Tumhari team <select id="hostTeam"></select></label>
+        <h2>🎮 Create Room (Host)</h2>
+        <label>Your name <input id="hostName" placeholder="e.g. Shivam" maxlength="40"></label>
+        <label>Your team <select id="hostTeam"></select></label>
         <label>Mode
-          <select id="cfgMode"><option value="multi">Multiplayer — dost join karenge</option><option value="solo">Solo — 9 AI teams ke against</option></select>
+          <select id="cfgMode"><option value="multi">Multiplayer — friends join</option><option value="solo">Solo — against 9 AI teams</option></select>
         </label>
-        <label>Big bid timer
+        <label>Bid timer
           <select id="cfgTimer"></select>
         </label>
-        <label class="check"><input type="checkbox" id="cfgSitOut" checked> Empty teams sit out (8 dost = 8-team auction, khaali team mein AI nahi)</label>
-        <label class="check"><input type="checkbox" id="cfgAiFill"> Khaali teams mein AI bharo (multiplayer)</label>
+        <label class="check"><input type="checkbox" id="cfgSitOut" checked> Empty teams sit out (8 friends = 8-team auction, no AI in empty teams)</label>
+        <label class="check"><input type="checkbox" id="cfgAiFill"> Fill empty teams with AI (multiplayer)</label>
         <label class="check"><input type="checkbox" id="cfgRtm" checked> RTM cards ON</label>
         <label>RTM cards
-          <select id="cfgRtmMode"><option value="retention">Retention-based (2 retain = 1 card, 1 retain = 2 cards)</option><option value="fixed">Fixed cards har team ko</option></select>
+          <select id="cfgRtmMode"><option value="retention">Retention-based (2 retained = 1 card, 1 retained = 2 cards)</option><option value="fixed">Fixed cards per team</option></select>
         </label>
-        <label>Fixed RTM cards (agar fixed chuna) <input id="cfgRtmFixed" type="number" min="0" max="5" value="2"></label>
+        <label>Fixed RTM cards (if fixed selected) <input id="cfgRtmFixed" type="number" min="0" max="5" value="2"></label>
         <label>RTM decision timer
           <select id="cfgRtmTimer"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select>
         </label>
         <label class="check"><input type="checkbox" id="cfgFinalRaise" checked> RTM final-raise rule ON</label>
-        <button id="createBtn" class="primary big">Room banao →</button>
+        <button id="createBtn" class="primary big">Create Room →</button>
       </div>
       <div class="card">
-        <h2>🔗 Room join karo</h2>
+        <h2>🔗 Join Room</h2>
         <label>Room code <input id="joinCode" placeholder="e.g. K7PX2Q" maxlength="6" style="text-transform:uppercase"></label>
-        <label>Tumhara naam <input id="joinName" placeholder="e.g. Rahul" maxlength="40"></label>
-        <label class="check"><input type="checkbox" id="joinSpectate"> Spectate karna hai (team nahi leni, sirf live dekhna hai)</label>
-        <label id="joinTeamWrap">Team chuno <select id="joinTeam"></select></label>
-        <button id="joinBtn" class="primary big">Join karo →</button>
-        <p class="muted">Invite link se aaye ho toh room code pehle se bhara milega. Spectate link se aaye ho toh spectate auto-select hoga.</p>
+        <label>Your name <input id="joinName" placeholder="e.g. Rahul" maxlength="40"></label>
+        <label class="check"><input type="checkbox" id="joinSpectate"> Spectate only (no team, watch live)</label>
+        <label id="joinTeamWrap">Choose team <select id="joinTeam"></select></label>
+        <button id="joinBtn" class="primary big">Join Room →</button>
+        <p class="muted">If you opened an invite link, the room code is pre-filled. Spectate links auto-select spectate mode.</p>
         <hr>
-        <h3>Flow kaisa hoga?</h3>
+        <h3>How it works</h3>
         <ol class="flow">
-          <li><b>5-min trading window</b> — teams aapas mein players + cash trade karengi</li>
+          <li><b>5-min trading window</b> — teams trade players + cash with each other</li>
           <li><b>Retention</b> — max 2 players, ₹5 Cr each</li>
-          <li><b>Full auction</b> — har player ko lot milega, koi accelerated round nahi</li>
-          <li><b>RTM</b> — purani team card use karke player wapas le sakti hai</li>
-          <li><b>Unsold recall</b> — har owner 5 unsold naam wapas la sakta hai</li>
+          <li><b>Full auction</b> — every player gets a lot, no accelerated round</li>
+          <li><b>RTM</b> — former team can use a card to match the highest bid</li>
+          <li><b>Unsold recall</b> — each owner can bring back 5 unsold players</li>
         </ol>
       </div>
     </div>
   </section>
 
   <section id="tab-game" class="hidden">
-    <div id="noRoom" class="card"><h2>Koi room join nahi kiya</h2><p class="muted">Home tab se room banao ya invite code se join karo.</p></div>
+    <div id="noRoom" class="card"><h2>No room joined</h2><p class="muted">Create a room from the Home tab or join with an invite code.</p></div>
     <div id="roomView" class="hidden">
       <div class="roomHead card">
         <div><div class="muted">ROOM CODE</div><div id="roomCodeBig" class="codeBig">------</div><div id="phaseLabel" class="phase"></div></div>
@@ -166,14 +166,14 @@
         <button type="button" class="pill-btn" data-role="Wicketkeeper">Wicketkeeper</button>
       </div>
       <div class="filters">
-        <input id="pSearch" placeholder="🔍 Player search karo…">
-        <select id="pRole"><option value="">Sab roles</option><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option></select>
-        <select id="pOrigin"><option value="">Indian + Overseas</option><option value="in">Sirf Indian</option><option value="os">Sirf Overseas</option></select>
-        <select id="pSort"><option value="rating">Rating (high → low)</option><option value="base">Base price (high → low)</option><option value="name">Naam (A → Z)</option></select>
+        <input id="pSearch" placeholder="🔍 Search players…">
+        <select id="pRole"><option value="">All roles</option><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option></select>
+        <select id="pOrigin"><option value="">Indian + Overseas</option><option value="in">Indian only</option><option value="os">Overseas only</option></select>
+        <select id="pSort"><option value="rating">Rating (high → low)</option><option value="base">Base price (high → low)</option><option value="name">Name (A → Z)</option></select>
       </div>
-      <p class="muted">Ratings simulator values hain. Real batting/bowling stats tabhi dikhenge jab host CSV/JSON import karega (source + date ke saath) — fake stats kabhi nahi dikhaye jaate.</p>
+      <p class="muted">Ratings are simulator values. Real batting/bowling stats appear only when the host imports a CSV/JSON file (with source + date).</p>
       <div id="playerGrid" class="playerGrid"></div>
-      <button id="morePlayers" class="ghost">Aur players dikhao</button>
+      <button id="morePlayers" class="ghost">Show more players</button>
     </div>
     <div class="card" id="importCard">
       <h3>📥 Host: player stats import (CSV / JSON)</h3>
