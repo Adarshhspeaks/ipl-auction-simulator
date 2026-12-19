@@ -498,3 +498,7 @@ nav.open button.tab.active { color: #2563eb; background: transparent; }
 .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 .marquee-track span { color: #e2e8f0; } .marquee-track span::after { content: '•'; margin-left: 40px; color: #2563eb; }
 @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cta-primary { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 18px; border-radius: 4px; transition: background 0.2s ease, transform 0.15s ease; }
+.cta-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
