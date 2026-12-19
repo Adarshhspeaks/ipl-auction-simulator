@@ -1,0 +1,22 @@
+{
+  "name": "ipl-auction-simulator-public",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IPL Auction Simulator — full real multiplayer, deployable as one web service",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

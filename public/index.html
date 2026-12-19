@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPL Auction Simulator — Multiplayer</title>
+<meta name="description" content="Play a full IPL mock auction with friends: trading window, retentions, RTM cards, unsold recall and live bidding.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>">
+</head>
+<body>
+<header>
+  <div class="brand">🏏 IPL Auction <span>Simulator</span></div>
+  <nav>
+    <button data-tab="home" class="tab active">Home</button>
+    <button data-tab="game" class="tab">Auction Room</button>
+    <button data-tab="players" class="tab">Players</button>
+    <button data-tab="squad" class="tab">Squad</button>
+    <button data-tab="results" class="tab">Results</button>
+  </nav>
+  <button id="soundBtn" class="ghost" title="Sound on/off">🔊</button>
+</header>
+<div id="notice" class="notice hidden"></div>
+<main>
+  <section id="tab-home">
+    <div class="hero">
+      <h1>Apni team. Apna purse.<br><span>₹150 crore ka auction.</span></h1>
+      <p>10 franchises, 354 players, 5-minute trading window, max 2 retentions, RTM cards, no accelerated round, aur end mein unsold recall. Doston ke saath real multiplayer — ya AI ke against solo.</p>
+      <div class="heroStats"><div><b>10</b>Teams</div><div><b>354</b>Players</div><div><b>₹150 Cr</b>Purse</div><div><b>20</b>Log / room</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>🎮 Room banao (Host)</h2>
+        <label>Tumhara naam <input id="hostName" placeholder="e.g. Shivam" maxlength="40"></label>
+        <label>Tumhari team <select id="hostTeam"></select></label>
+        <label>Mode
+          <select id="cfgMode"><option value="multi">Multiplayer — dost join karenge</option><option value="solo">Solo — 9 AI teams ke against</option></select>
+        </label>
+        <label>Big bid timer
+          <select id="cfgTimer"></select>
+        </label>
+        <label class="check"><input type="checkbox" id="cfgSitOut" checked> Empty teams sit out (8 dost = 8-team auction, khaali team mein AI nahi)</label>
+        <label class="check"><input type="checkbox" id="cfgAiFill"> Khaali teams mein AI bharo (multiplayer)</label>
+        <label class="check"><input type="checkbox" id="cfgRtm" checked> RTM cards ON</label>
+        <label>RTM cards
+          <select id="cfgRtmMode"><option value="retention">Retention-based (2 retain = 1 card, 1 retain = 2 cards)</option><option value="fixed">Fixed cards har team ko</option></select>
+        </label>
+        <label>Fixed RTM cards (agar fixed chuna) <input id="cfgRtmFixed" type="number" min="0" max="5" value="2"></label>
+        <label>RTM decision timer
+          <select id="cfgRtmTimer"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="cfgFinalRaise" checked> RTM final-raise rule ON</label>
+        <button id="createBtn" class="primary big">Room banao →</button>
+      </div>
+      <div class="card">
+        <h2>🔗 Room join karo</h2>
+        <label>Room code <input id="joinCode" placeholder="e.g. K7PX2Q" maxlength="6" style="text-transform:uppercase"></label>
+        <label>Tumhara naam <input id="joinName" placeholder="e.g. Rahul" maxlength="40"></label>
+        <label class="check"><input type="checkbox" id="joinSpectate"> Spectate karna hai (team nahi leni, sirf live dekhna hai)</label>
+        <label id="joinTeamWrap">Team chuno <select id="joinTeam"></select></label>
+        <button id="joinBtn" class="primary big">Join karo →</button>
+        <p class="muted">Invite link se aaye ho toh room code pehle se bhara milega. Spectate link se aaye ho toh spectate auto-select hoga.</p>
+        <hr>
+        <h3>Flow kaisa hoga?</h3>
+        <ol class="flow">
+          <li><b>5-min trading window</b> — teams aapas mein players + cash trade karengi</li>
+          <li><b>Retention</b> — max 2 players, ₹5 Cr each</li>
+          <li><b>Full auction</b> — har player ko lot milega, koi accelerated round nahi</li>
+          <li><b>RTM</b> — purani team card use karke player wapas le sakti hai</li>
+          <li><b>Unsold recall</b> — har owner 5 unsold naam wapas la sakta hai</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-game" class="hidden">
+    <div id="noRoom" class="card"><h2>Koi room join nahi kiya</h2><p class="muted">Home tab se room banao ya invite code se join karo.</p></div>
+    <div id="roomView" class="hidden">
+      <div class="roomHead card">
+        <div><div class="muted">ROOM CODE</div><div id="roomCodeBig" class="codeBig">------</div><div id="phaseLabel" class="phase"></div></div>
+        <div class="inviteBtns">
+          <button id="copyLinkBtn">🔗 Copy invite link</button>
+          <button id="shareBtn">📤 Share invite</button>
+          <button id="spectateLinkBtn">👀 Spectate link</button>
+          <button id="copyMsgBtn">📋 Copy invite message</button>
+        </div>
+        <div id="participants" class="participants"></div>
+      </div>
+      <div id="phasePanel"></div>
+      <div class="grid2">
+        <div class="card"><h3>💰 Teams — purse & squad</h3><div id="teamsStrip"></div></div>
+        <div class="card"><h3>📣 Auctioneer feed</h3><div id="feed" class="feed"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-players" class="hidden">
+    <div class="card">
+      <h2>Player database <span id="playerCount" class="muted"></span></h2>
+      <div class="filters">
+        <input id="pSearch" placeholder="🔍 Player search karo…">
+        <select id="pRole"><option value="">Sab roles</option><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option></select>
+        <select id="pOrigin"><option value="">Indian + Overseas</option><option value="in">Sirf Indian</option><option value="os">Sirf Overseas</option></select>
+        <select id="pSort"><option value="rating">Rating (high → low)</option><option value="base">Base price (high → low)</option><option value="name">Naam (A → Z)</option></select>
+      </div>
+      <p class="muted">Ratings simulator values hain. Real batting/bowling stats tabhi dikhenge jab host CSV/JSON import karega (source + date ke saath) — fake stats kabhi nahi dikhaye jaate.</p>
+      <div id="playerGrid" class="playerGrid"></div>
+      <button id="morePlayers" class="ghost">Aur players dikhao</button>
+    </div>
+    <div class="card" id="importCard">
+      <h3>📥 Host: player stats import (CSV / JSON)</h3>
+      <p class="muted">Columns: name, matches, innings, runs, highScore, battingAvg, strikeRate, centuries, halfCenturies, fours, sixes, overs, wickets, bowlingAvg, economy, bestBowling, fiveWickets, age, battingStyle, bowlingStyle, nationality, photoUrl, source, updatedAt. Sirf licensed photo URL use karo.</p>
+      <input type="file" id="statsFile" accept=".csv,.json">
+      <button id="importBtn">Import karo</button>
+    </div>
+  </section>
+
+  <section id="tab-squad" class="hidden">
+    <div class="card">
+      <h2>Squad dashboard</h2>
+      <div class="filters">
+        <select id="squadTeam"></select>
+        <select id="squadRole"><option value="">Sab roles</option><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option></select>
+      </div>
+      <div id="squadSummary"></div>
+      <div id="squadGrid" class="playerGrid"></div>
+    </div>
+  </section>
+
+  <section id="tab-results" class="hidden">
+    <div class="card">
+      <h2>Auction results</h2>
+      <div id="resultsBody"><p class="muted">Auction shuru hone ke baad results yahan dikhenge.</p></div>
+      <div class="rowBtns">
+        <button id="downloadSummary">⬇️ Squad summary download</button>
+        <button id="copySummary">📋 Summary copy karo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="profileModal" class="modal hidden"><div class="modalBox" id="profileBox"></div></div>
+<div id="celebration" class="celebration hidden"></div>
+<footer>Original design • Illustrated player cards • Original synthesized team themes • Koi official logo/photo/song use nahi hua</footer>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
