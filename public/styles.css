@@ -496,7 +496,7 @@ nav.open button.tab.active { color: #2563eb; background: transparent; }
 .marquee-wrap { overflow: hidden; background: #0a0a0a; color: #ffffff; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; padding: 12px 0; margin-bottom: 24px; }
 .marquee-track { display: flex; gap: 40px; width: max-content; animation: marqueeScroll 26s linear infinite; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-.marquee-track span { color: #e2e8f0; } .marquee-track span::after { content: '•'; margin-left: 40px; color: #2563eb; }
+.marquee-track span { color: #e2e8f0; } .marquee-track span::after { content: 'ï¿½'; margin-left: 40px; color: #2563eb; }
 @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -506,3 +506,8 @@ nav.open button.tab.active { color: #2563eb; background: transparent; }
 .brand { display: flex; align-items: center; gap: 7px; font-family: var(--font-sans); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; }
 .brand-tag { background: #0a0a0a; color: #ffffff; padding: 3px 7px; font-size: 11px; letter-spacing: 0.14em; border-radius: 3px; }
 .brand-accent { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 25px; color: #2563eb; letter-spacing: 0; text-transform: none; }
+
+.team-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.team-chip { padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); cursor: pointer; transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease; }
+.team-chip:hover { transform: translateY(-1px); border-color: #2563eb; }
+.team-chip.active { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
