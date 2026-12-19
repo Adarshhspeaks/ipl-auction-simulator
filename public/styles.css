@@ -492,3 +492,9 @@ nav.open button.tab.active { color: #2563eb; background: transparent; }
 
 .kage-row { transition: background 0.2s ease, padding-left 0.2s ease; }
 .kage-row:hover { background: #171717; padding-left: 16px; }
+
+.marquee-wrap { overflow: hidden; background: #0a0a0a; color: #ffffff; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; padding: 12px 0; margin-bottom: 24px; }
+.marquee-track { display: flex; gap: 40px; width: max-content; animation: marqueeScroll 26s linear infinite; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { color: #e2e8f0; } .marquee-track span::after { content: '•'; margin-left: 40px; color: #2563eb; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
