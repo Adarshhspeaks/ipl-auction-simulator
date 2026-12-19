@@ -502,3 +502,7 @@ nav.open button.tab.active { color: #2563eb; background: transparent; }
 .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .cta-primary { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 18px; border-radius: 4px; transition: background 0.2s ease, transform 0.15s ease; }
 .cta-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+.brand { display: flex; align-items: center; gap: 7px; font-family: var(--font-sans); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; }
+.brand-tag { background: #0a0a0a; color: #ffffff; padding: 3px 7px; font-size: 11px; letter-spacing: 0.14em; border-radius: 3px; }
+.brand-accent { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 23px; color: #2563eb; letter-spacing: 0; text-transform: none; }
