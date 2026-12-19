@@ -41,16 +41,30 @@ async function initDb() {
     console.log(`[db] PostgreSQL connected, restored ${rows.length} room(s)`);
   } catch (e) { console.error('[db] PostgreSQL unavailable, continuing in-memory:', e.message); pgPool = null; }
 }
-let saveTimer = null;
+const saveTimers = new Map();
 function persist(room) {
   if (!pgPool) return;
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
+  clearTimeout(saveTimers.get(room.code));
+  saveTimers.set(room.code, setTimeout(async () => {
+    saveTimers.delete(room.code);
     try {
       await pgPool.query('INSERT INTO ipl_rooms(code,state,updated_at) VALUES($1,$2,now()) ON CONFLICT(code) DO UPDATE SET state=$2, updated_at=now()', [room.code, JSON.stringify(room)]);
     } catch (e) { console.error('[db] save failed:', e.message); }
-  }, 400);
+  }, 400));
 }
+
+// Evict stale rooms from memory every hour (rooms > 24h old with no recent activity)
+setInterval(() => {
+  const cutoff = now() - 24 * 60 * 60 * 1000;
+  for (const [code, room] of rooms) {
+    const lastActivity = room.log?.length ? room.log[room.log.length - 1].at : room.createdAt;
+    if (lastActivity < cutoff) {
+      clearTimeout(saveTimers.get(code));
+      saveTimers.delete(code);
+      rooms.delete(code);
+    }
+  }
+}, 60 * 60 * 1000).unref();
 
 // ---------- room construction ----------
 function coreSquad(code) {
