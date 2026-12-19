@@ -166,27 +166,3 @@ function playTone(freq, dur, type = 'triangle') {
 }
 const bidTarget = document.getElementById('bidAmount');
 if (bidTarget) { new MutationObserver(() => playTone(660, 0.09, 'sine')).observe(bidTarget, { childList: true, characterData: true, subtree: true }); }
-
-// Interactive 10-Team Franchise Chips
-['hostTeam', 'joinTeam'].forEach((id) => {
-  const sel = document.getElementById(id);
-  if (!sel) return;
-  const wrap = document.createElement('div');
-  wrap.className = 'team-chips';
-  const renderChips = () => {
-    wrap.innerHTML = '';
-    Array.from(sel.options).forEach((opt) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'team-chip' + (sel.value === opt.value ? ' active' : '');
-      b.textContent = opt.value;
-      b.title = opt.textContent;
-      b.addEventListener('click', () => { sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true })); renderChips(); });
-      wrap.appendChild(b);
-    });
-  };
-  sel.style.display = 'none';
-  sel.parentNode.insertBefore(wrap, sel.nextSibling);
-  setTimeout(renderChips, 150);
-  sel.addEventListener('change', renderChips);
-});
