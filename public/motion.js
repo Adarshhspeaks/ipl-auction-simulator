@@ -1,15 +1,19 @@
-// Framer Motion (Motion) integration + Motion Graphics helpers
+// Framer Motion (Motion) integration + Interactive Motion Graphics
 let animateFn = null;
 let staggerFn = null;
+let inViewFn = null;
+let scrollFn = null;
 
 (async () => {
   try {
     const mod = await import('https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm');
     animateFn = mod.animate;
     staggerFn = mod.stagger;
+    inViewFn = mod.inView;
+    scrollFn = mod.scroll;
     initMotionGraphics();
   } catch {
-    // Graceful fallback to CSS animations if CDN is unreachable
+    // Graceful fallback if CDN is unreachable
   }
 })();
 
@@ -23,54 +27,90 @@ function safeAnimate(target, keyframes, options) {
 }
 
 function initMotionGraphics() {
-  // Staggered hero entrance
-  const heroEls = document.querySelectorAll('.hero h1, .hero p, .heroStats > div');
+  // 1. Hero entrance
+  const heroEls = document.querySelectorAll('.kage-hero-top, .kage-hero-sub, .kage-title');
   if (heroEls.length && staggerFn) {
     safeAnimate(
       heroEls,
-      { opacity: [0, 1], y: [18, 0] },
-      { duration: 0.55, delay: staggerFn(0.07), easing: [0.22, 1, 0.36, 1] }
+      { opacity: [0, 1], y: [20, 0] },
+      { duration: 0.6, delay: staggerFn(0.08), easing: [0.22, 1, 0.36, 1] }
     );
   }
 
-  // Staggered cards on home
-  const homeCards = document.querySelectorAll('#tab-home .card');
-  if (homeCards.length && staggerFn) {
-    safeAnimate(
-      homeCards,
-      { opacity: [0, 1], y: [24, 0], scale: [0.98, 1] },
-      { duration: 0.5, delay: staggerFn(0.1, { start: 0.15 }), easing: [0.22, 1, 0.36, 1] }
+  // 2. Scroll-linked parallax on hero title
+  const kageTitle = document.querySelector('.kage-title');
+  const kageHero = document.querySelector('.kage-hero');
+  if (scrollFn && kageHero && kageTitle) {
+    scrollFn(
+      (progress) => {
+        kageTitle.style.transform = `translateY(${progress * 36}px)`;
+      },
+      { target: kageHero, offset: ['start start', 'end start'] }
     );
   }
 
-  // Tactile spring press on buttons
+  // 3. Scroll-triggered inView reveals
+  if (inViewFn) {
+    inViewFn('.kage-prologue', ({ target }) => {
+      safeAnimate(target, { opacity: [0, 1], y: [24, 0] }, { duration: 0.55, easing: [0.22, 1, 0.36, 1] });
+    });
+    inViewFn('.kage-rows', () => {
+      const rows = document.querySelectorAll('.kage-row');
+      if (rows.length && staggerFn) {
+        safeAnimate(rows, { opacity: [0, 1], x: [-16, 0] }, { duration: 0.45, delay: staggerFn(0.06) });
+      }
+    });
+    inViewFn('#home-actions', () => {
+      const cards = document.querySelectorAll('#home-actions .card');
+      if (cards.length && staggerFn) {
+        safeAnimate(cards, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, delay: staggerFn(0.1) });
+      }
+    });
+  }
+
+  // 4. Tactile spring press on buttons
   document.addEventListener('pointerdown', (e) => {
     const btn = e.target.closest('button');
     if (btn && !btn.disabled) {
-      safeAnimate(btn, { scale: [1, 0.95, 1] }, { duration: 0.22, easing: 'ease-out' });
+      safeAnimate(btn, { scale: [1, 0.95, 1] }, { duration: 0.2, easing: 'ease-out' });
     }
   });
 
-  // Animate tab switches
+  // 5. Cursor-reactive 3D tilt on player & team cards
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest('.playerCard, .teamCard');
+    if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-2px)`;
+  });
+  document.addEventListener('pointerout', (e) => {
+    const card = e.target.closest('.playerCard, .teamCard');
+    if (card && !card.contains(e.relatedTarget)) {
+      card.style.transform = '';
+    }
+  });
+
+  // 6. Animate tab switches
   document.querySelectorAll('nav button.tab').forEach((tabBtn) => {
     tabBtn.addEventListener('click', () => {
-      const targetId = 'tab-' + tabBtn.dataset.tab;
-      const section = document.getElementById(targetId);
+      const section = document.getElementById('tab-' + tabBtn.dataset.tab);
       if (section) {
-        safeAnimate(
-          section,
-          { opacity: [0, 1], y: [12, 0] },
-          { duration: 0.32, easing: [0.22, 1, 0.36, 1] }
-        );
+        safeAnimate(section, { opacity: [0, 1], y: [10, 0] }, { duration: 0.28, easing: [0.22, 1, 0.36, 1] });
       }
     });
   });
 
-  // Observe bid amount changes for spring pop
+  // 7. Bid amount pop + lot card flash
   const bidEl = document.getElementById('bidAmount');
   if (bidEl) {
     const obs = new MutationObserver(() => {
-      safeAnimate(bidEl, { scale: [1, 1.14, 1] }, { duration: 0.28, easing: [0.34, 1.56, 0.64, 1] });
+      safeAnimate(bidEl, { scale: [1, 1.16, 1] }, { duration: 0.28, easing: [0.34, 1.56, 0.64, 1] });
+      const lotCard = document.querySelector('.lot .playerCard');
+      if (lotCard) {
+        safeAnimate(lotCard, { scale: [1, 1.02, 1] }, { duration: 0.3 });
+      }
     });
     obs.observe(bidEl, { childList: true, characterData: true, subtree: true });
   }
