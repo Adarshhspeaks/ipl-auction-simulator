@@ -226,7 +226,7 @@ function teamGrid() {
   return `<div class="teamGrid">${Object.values(state.teams).map((t) => `
     <div class="teamCard ${!t.active && state.phase !== 'lobby' ? 'inactive' : ''}">
       <div class="crest" style="background:${T[t.code].color}">${t.code}</div>
-      <b>${esc(T[t.code].name)}</b><br><span class="muted">${esc(t.ownerName || 'Khaali hai')}</span><br>
+      <b>${esc(T[t.code].name)}</b><br><span class="muted">${esc(t.ownerName || 'Open')}</span><br>
       <span>${cr(t.purse)} • Squad ${t.squad.length}</span>
     </div>`).join('')}</div>`;
 }
